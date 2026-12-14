@@ -20,9 +20,9 @@ class OrderItem(Base):
 class Order(Base):
     __tablename__ = "orders"
 
-    user_id: Mapped[int]
+    user_id: Mapped[str]
     status: Mapped[str] = mapped_column(default="created")
     total_amount: Mapped[int]
-    items: Mapped[list[OrderItem]] = relationship("OrderItem", back_populates="order")
+    items: Mapped[list[OrderItem]] = relationship("OrderItem", back_populates="order", lazy="selectin")
 
     

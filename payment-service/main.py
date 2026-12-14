@@ -18,8 +18,7 @@ async def lifespan(app: FastAPI):
         await conn.run_sync(Base.metadata.create_all)
     app.state.connection = await aio_pika.connect_robust("amqp://guest:guest@rabbitmq/")
     app.state.channel = await app.state.connection.channel()
-    # queue = await app.state.channel.declare_queue("test_queue")
-    # await queue.consume(callback_message)
+    app.state.exchange = await app.state.channel.declare_exchange("payments_events", aio_pika.ExchangeType.FANOUT, durable=True)
     try:
         yield
     finally:

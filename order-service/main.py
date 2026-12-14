@@ -27,7 +27,9 @@ async def lifespan(app: FastAPI):
         "amqp://guest:guest@rabbitmq/",
     )
     app.state.channel = await app.state.connection.channel()
-    queue = await app.state.channel.declare_queue("test_queue")
+    exchange = await app.state.channel.declare_exchange("payments_events", aio_pika.ExchangeType.FANOUT, durable=True)
+    queue = await app.state.channel.declare_queue("order_payments_queue")
+    await queue.bind(exchange)
     await queue.consume(callback_message)
     try:
         yield

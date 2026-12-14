@@ -1,5 +1,5 @@
 services:
-  backend:
+  backend_payment:
     build:
       context: .
       dockerfile: app/Dockerfile
@@ -11,7 +11,7 @@ services:
       - shared-network
 
 
-  database:
+  database_payment:
     image: postgres:17
     
     ports:
@@ -22,8 +22,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
 
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+    #volumes:
+    #  - postgres_data:/var/lib/postgresql/data
 
     networks:
       - shared-network

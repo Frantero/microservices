@@ -6,10 +6,10 @@ from app.client.client_catalog import ClientCatalog
 from app.client.client_playment import ClientPlayment
 
 async def get_catalog_client():
-    return ClientCatalog("http://127.0.0.1:8000")
+    return ClientCatalog("http://backend_catalog:8000")
 
 async def get_payment_service():
-    return ClientPlayment("http://127.0.0.1:8002")
+    return ClientPlayment("http://backend_payment:8000")
 
 
 async def get_order_service(
